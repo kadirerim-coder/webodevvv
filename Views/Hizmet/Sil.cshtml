@@ -1,0 +1,16 @@
+@model Hizmet
+@{
+    ViewData["Title"] = "Hizmeti sil";
+}
+
+<div class="container py-5">
+    <div class="form-card">
+        <h1>Hizmet silinsin mi?</h1>
+        <p><strong>@Model.Ad</strong> kaydı ve hekim bağlantıları kaldırılır. Bu hizmete randevu varsa silme engellenir.</p>
+        <form asp-action="Sil" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Sil</button>
+            <a class="btn btn-link" asp-action="Index">Vazgeç</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,88 @@
+@model VeterinerSayfaViewModel
+
+<partial name="_ModelHatalari" />
+@if (Model.Form.Id is not null)
+{
+    <input type="hidden" asp-for="Form.Id" />
+}
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Form.AdSoyad" class="form-label"></label>
+        <input asp-for="Form.AdSoyad" class="form-control" />
+        <span asp-validation-for="Form.AdSoyad" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Form.Unvan" class="form-label"></label>
+        <input asp-for="Form.Unvan" class="form-control" />
+        <span asp-validation-for="Form.Unvan" class="text-danger"></span>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Form.Eposta" class="form-label"></label>
+        <input asp-for="Form.Eposta" class="form-control" />
+        <span asp-validation-for="Form.Eposta" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Form.Telefon" class="form-label"></label>
+        <input asp-for="Form.Telefon" class="form-control" />
+        <span asp-validation-for="Form.Telefon" class="text-danger"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="Form.UzmanlikAlanlari" class="form-label"></label>
+    <input asp-for="Form.UzmanlikAlanlari" class="form-control" placeholder="Küçük hayvan, dermatoloji" />
+    <span asp-validation-for="Form.UzmanlikAlanlari" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Form.Biyografi" class="form-label"></label>
+    <textarea asp-for="Form.Biyografi" class="form-control" rows="3"></textarea>
+    <span asp-validation-for="Form.Biyografi" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Form.Sifre" class="form-label"></label>
+    <input asp-for="Form.Sifre" class="form-control" autocomplete="new-password" />
+    <span asp-validation-for="Form.Sifre" class="text-danger"></span>
+    @if (Model.Form.Id is null)
+    {
+        <div class="form-text">Hekim bu şifre ile sisteme girer.</div>
+    }
+    else
+    {
+        <div class="form-text">Boş bırakırsanız mevcut şifre korunur.</div>
+    }
+</div>
+<div class="form-check mb-4">
+    <input asp-for="Form.Aktif" class="form-check-input" />
+    <label asp-for="Form.Aktif" class="form-check-label"></label>
+</div>
+<fieldset class="mb-4">
+    <legend>Verdiği hizmetler</legend>
+    @if (Model.Hizmetler.Count == 0)
+    {
+        <p>Önce bir hizmet ekleyin.</p>
+    }
+    @foreach (var hizmet in Model.Hizmetler)
+    {
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="Form.HizmetIdleri" value="@hizmet.Id" id="hizmet_@hizmet.Id" @(Model.Form.HizmetIdleri.Contains(hizmet.Id) ? "checked" : null) />
+            <label class="form-check-label" for="hizmet_@hizmet.Id">@hizmet.Ad <span class="text-muted">@hizmet.SureDakika dk · @Para.Yazi(hizmet.Ucret)</span></label>
+        </div>
+    }
+</fieldset>
+<fieldset>
+    <legend>Müsaitlik</legend>
+    @for (var i = 0; i < Model.Form.Musaitlikler.Count; i++)
+    {
+        <div class="day-row">
+            <input type="hidden" asp-for="Form.Musaitlikler[i].Gun" />
+            <strong>@GunAdlari.Yazi(Model.Form.Musaitlikler[i].Gun)</strong>
+            <div class="form-check">
+                <input asp-for="Form.Musaitlikler[i].Calisiyor" class="form-check-input" />
+                <label asp-for="Form.Musaitlikler[i].Calisiyor" class="form-check-label"></label>
+            </div>
+            <input asp-for="Form.Musaitlikler[i].Baslangic" class="form-control" type="time" />
+            <input asp-for="Form.Musaitlikler[i].Bitis" class="form-control" type="time" />
+        </div>
+    }
+</fieldset>

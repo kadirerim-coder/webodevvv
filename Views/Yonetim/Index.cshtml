@@ -1,0 +1,26 @@
+@model YonetimOzetViewModel
+@{
+    ViewData["Title"] = "Yönetim";
+}
+
+<div class="container section">
+    <p class="eyebrow">Yönetici</p>
+    <h1>@Model.KlinikAdi</h1>
+    <div class="card-grid mt-4">
+        <a class="info-card" asp-controller="Klinik" asp-action="Duzenle">
+            <p class="eyebrow">Klinik</p>
+            <h2>Bilgiler ve saatler</h2>
+            <p>Adres, iletişim ve haftalık çalışma düzeni.</p>
+        </a>
+        <a class="info-card" asp-controller="Hizmet" asp-action="Index">
+            <p class="eyebrow">Hizmet</p>
+            <h2>@Model.AktifHizmetSayisi aktif / @Model.HizmetSayisi kayıt</h2>
+            <p>Süre ve ücretleriyle hizmet tanımları.</p>
+        </a>
+        <a class="info-card" asp-controller="Veteriner" asp-action="Index">
+            <p class="eyebrow">Hekim</p>
+            <h2>@Model.AktifVeterinerSayisi aktif / @Model.VeterinerSayisi kayıt</h2>
+            <p>Uzmanlık, hizmet ve müsaitlik saatleri.</p>
+        </a>
+    </div>
+</div>

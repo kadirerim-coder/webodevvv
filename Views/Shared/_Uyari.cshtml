@@ -1,0 +1,12 @@
+@if (TempData["Basari"] is string basari)
+{
+    <div class="container pt-3">
+        <div class="alert alert-success" role="status">@basari</div>
+    </div>
+}
+@if (TempData["Hata"] is string hata)
+{
+    <div class="container pt-3">
+        <div class="alert alert-danger" role="alert">@hata</div>
+    </div>
+}

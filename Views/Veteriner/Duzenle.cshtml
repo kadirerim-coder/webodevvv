@@ -1,0 +1,22 @@
+@model VeterinerSayfaViewModel
+@{
+    ViewData["Title"] = "Hekimi düzenle";
+}
+
+<div class="container py-5">
+    <div class="form-card wide">
+        <p class="eyebrow">Yönetim</p>
+        <h1>Hekimi düzenle</h1>
+        <form asp-action="Duzenle" asp-route-id="@Model.Form.Id" method="post" novalidate>
+            <partial name="_Form" model="Model" />
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary">Güncelle</button>
+                <a class="btn btn-link" asp-action="Index">Vazgeç</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

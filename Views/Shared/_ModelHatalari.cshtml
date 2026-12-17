@@ -1,0 +1,12 @@
+@{
+    var kok = ViewData.ModelState[string.Empty];
+}
+@if (kok is { Errors.Count: > 0 })
+{
+    <div class="alert alert-danger" role="alert">
+        @foreach (var hata in kok.Errors)
+        {
+            <div>@hata.ErrorMessage</div>
+        }
+    </div>
+}

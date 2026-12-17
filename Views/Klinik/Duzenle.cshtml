@@ -1,0 +1,66 @@
+@model KlinikFormViewModel
+@{
+    ViewData["Title"] = "Klinik bilgileri";
+}
+
+<div class="container py-5">
+    <div class="form-card wide">
+        <p class="eyebrow">Yönetim</p>
+        <h1>Klinik bilgileri</h1>
+        <form asp-action="Duzenle" method="post" novalidate>
+            <partial name="_ModelHatalari" />
+            <input type="hidden" asp-for="Id" />
+            <div class="mb-3">
+                <label asp-for="Ad" class="form-label"></label>
+                <input asp-for="Ad" class="form-control" />
+                <span asp-validation-for="Ad" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Adres" class="form-label"></label>
+                <input asp-for="Adres" class="form-control" />
+                <span asp-validation-for="Adres" class="text-danger"></span>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Telefon" class="form-label"></label>
+                    <input asp-for="Telefon" class="form-control" />
+                    <span asp-validation-for="Telefon" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Eposta" class="form-label"></label>
+                    <input asp-for="Eposta" class="form-control" />
+                    <span asp-validation-for="Eposta" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="mb-4">
+                <label asp-for="Aciklama" class="form-label"></label>
+                <textarea asp-for="Aciklama" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Aciklama" class="text-danger"></span>
+            </div>
+            <fieldset>
+                <legend>Çalışma saatleri</legend>
+                @for (var i = 0; i < Model.Saatler.Count; i++)
+                {
+                    <div class="day-row">
+                        <input type="hidden" asp-for="Saatler[i].Gun" />
+                        <strong>@GunAdlari.Yazi(Model.Saatler[i].Gun)</strong>
+                        <div class="form-check">
+                            <input asp-for="Saatler[i].Kapali" class="form-check-input" />
+                            <label asp-for="Saatler[i].Kapali" class="form-check-label"></label>
+                        </div>
+                        <input asp-for="Saatler[i].Acilis" class="form-control" type="time" />
+                        <input asp-for="Saatler[i].Kapanis" class="form-control" type="time" />
+                    </div>
+                }
+            </fieldset>
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary">Kaydet</button>
+                <a class="btn btn-link" asp-controller="Yonetim" asp-action="Index">Vazgeç</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

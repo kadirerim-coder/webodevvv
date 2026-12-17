@@ -1,0 +1,20 @@
+@model Hizmet
+@{
+    ViewData["Title"] = "Hizmeti düzenle";
+}
+
+<div class="container py-5">
+    <div class="form-card">
+        <p class="eyebrow">Yönetim</p>
+        <h1>Hizmeti düzenle</h1>
+        <form asp-action="Duzenle" method="post" novalidate>
+            <partial name="_Form" model="Model" />
+            <button type="submit" class="btn btn-primary">Güncelle</button>
+            <a class="btn btn-link" asp-action="Index">Vazgeç</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

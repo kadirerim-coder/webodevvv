@@ -1,0 +1,16 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Hata";
+}
+
+<div class="container py-5">
+    <div class="form-card">
+        <h1>Bir sorun oluştu</h1>
+        <p>İstek tamamlanamadı. Sayfayı yenileyip yeniden deneyin.</p>
+        @if (Model.ShowRequestId)
+        {
+            <p><strong>İstek no:</strong> <code>@Model.RequestId</code></p>
+        }
+        <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Ana sayfaya dön</a>
+    </div>
+</div>

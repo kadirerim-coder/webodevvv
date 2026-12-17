@@ -1,0 +1,49 @@
+@model Klinik?
+@if (ViewData["yer"] as string == "altlik")
+{
+    <div class="container footer-grid">
+        <div>
+            <strong>@(Model?.Ad ?? "Vadi Patileri")</strong>
+            <p>@(Model?.Aciklama ?? "Veteriner kliniği randevu ve hasta takip sistemi.")</p>
+        </div>
+        <div>
+            <span>Adres</span>
+            <p>@(Model?.Adres ?? "—")</p>
+            <span>İletişim</span>
+            <p>@(Model?.Telefon ?? "—")<br />@(Model?.Eposta ?? "—")</p>
+        </div>
+        <div>
+            <span>Çalışma</span>
+            <ul class="footer-hours">
+                @foreach (var gun in GunAdlari.Sirali)
+                {
+                    var saat = Model?.CalismaSaatleri.FirstOrDefault(s => s.Gun == gun);
+                    <li>
+                        <em>@GunAdlari.Yazi(gun)</em>
+                        @if (saat is null || saat.Kapali)
+                        {
+                            <b>Kapalı</b>
+                        }
+                        else
+                        {
+                            <b>@saat.Acilis.ToString("HH:mm")–@saat.Kapanis.ToString("HH:mm")</b>
+                        }
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+}
+else if (ViewData["yer"] as string == "ust")
+{
+    <div class="topbar">
+        <div class="container topbar-inner">
+            <span>@(Model?.Adres ?? "Serdivan / Sakarya")</span>
+            <span>@(Model?.Telefon ?? "")</span>
+        </div>
+    </div>
+}
+else
+{
+    <a class="navbar-brand" asp-controller="Home" asp-action="Index">@(Model?.Ad ?? "Vadi Patileri")</a>
+}

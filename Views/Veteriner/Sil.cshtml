@@ -1,0 +1,16 @@
+@model Veteriner
+@{
+    ViewData["Title"] = "Hekimi sil";
+}
+
+<div class="container py-5">
+    <div class="form-card">
+        <h1>Hekim silinsin mi?</h1>
+        <p><strong>@Model.Kullanici.AdSoyad</strong> kaydı ve giriş hesabı kaldırılır. Bu hekime randevu varsa silme engellenir.</p>
+        <form asp-action="Sil" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button type="submit" class="btn btn-danger">Sil</button>
+            <a class="btn btn-link" asp-action="Index">Vazgeç</a>
+        </form>
+    </div>
+</div>

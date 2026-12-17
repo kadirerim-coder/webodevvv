@@ -1,0 +1,108 @@
+﻿@model AnaSayfaViewModel
+@{
+    ViewData["Title"] = "Ana sayfa";
+    string Harf(string ad)
+    {
+        var parcalar = ad.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return string.Concat(parcalar.Take(2).Select(p => char.ToUpper(p[0])));
+    }
+}
+
+@if (Model.Klinik is null)
+{
+    <div class="container py-5">
+        <div class="form-card">
+            <h1>Klinik kaydı yok</h1>
+            <p>Uygulama açılırken örnek klinik oluşturulamadı.</p>
+        </div>
+    </div>
+}
+else
+{
+    <section class="hero-wrap">
+        <div class="container">
+            <div class="hero">
+                <div>
+                    <p class="eyebrow">Serdivan, Sakarya</p>
+                    <h1>@Model.Klinik.Ad</h1>
+                    <p class="lead">@Model.Klinik.Aciklama</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary btn-lg" asp-controller="Hizmet" asp-action="Index">Hizmetleri gör</a>
+                        <a class="btn btn-outline-dark btn-lg" asp-controller="Veteriner" asp-action="Index">Hekimler</a>
+                    </div>
+                </div>
+                <aside class="hero-panel">
+                    <svg class="mark-svg" viewBox="0 0 200 200" aria-hidden="true">
+                        <rect x="8" y="8" width="184" height="184" rx="42" fill="#2b5244" />
+                        <circle cx="68" cy="74" r="16" fill="#f4efe6" />
+                        <circle cx="100" cy="56" r="16" fill="#f4efe6" />
+                        <circle cx="132" cy="74" r="16" fill="#f4efe6" />
+                        <ellipse cx="100" cy="124" rx="36" ry="28" fill="#f4efe6" />
+                    </svg>
+                    <h2>Çalışma saatleri</h2>
+                    <ul class="hour-list">
+                        @foreach (var gun in GunAdlari.Sirali)
+                        {
+                            var saat = Model.Klinik.CalismaSaatleri.FirstOrDefault(s => s.Gun == gun);
+                            <li>
+                                <span>@GunAdlari.Yazi(gun)</span>
+                                @if (saat is null || saat.Kapali)
+                                {
+                                    <strong>Kapalı</strong>
+                                }
+                                else
+                                {
+                                    <strong>@saat.Acilis.ToString("HH:mm")–@saat.Kapanis.ToString("HH:mm")</strong>
+                                }
+                            </li>
+                        }
+                    </ul>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <section class="container section">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">Klinikte</p>
+                <h2>Hizmetler</h2>
+            </div>
+            <a asp-controller="Hizmet" asp-action="Index">Tümünü gör</a>
+        </div>
+        <div class="card-grid">
+            @foreach (var hizmet in Model.Hizmetler)
+            {
+                <a class="info-card" asp-controller="Hizmet" asp-action="Detay" asp-route-id="@hizmet.Id">
+                    <h3>@hizmet.Ad</h3>
+                    <p>@hizmet.Aciklama</p>
+                    <div class="meta">
+                        <span>@hizmet.SureDakika dk</span>
+                        <strong>@Para.Yazi(hizmet.Ucret)</strong>
+                    </div>
+                </a>
+            }
+        </div>
+    </section>
+
+    <section class="container section">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">Kadro</p>
+                <h2>Hekimler</h2>
+            </div>
+            <a asp-controller="Veteriner" asp-action="Index">Tümünü gör</a>
+        </div>
+        <div class="card-grid">
+            @foreach (var hekim in Model.Veterinerler)
+            {
+                <a class="info-card vet-card" asp-controller="Veteriner" asp-action="Detay" asp-route-id="@hekim.Id">
+                    <div class="avatar">@Harf(hekim.Kullanici.AdSoyad)</div>
+                    <h3>@hekim.Kullanici.AdSoyad</h3>
+                    <p class="role">@hekim.Unvan</p>
+                    <p>@hekim.UzmanlikAlanlari</p>
+                </a>
+            }
+        </div>
+    </section>
+}

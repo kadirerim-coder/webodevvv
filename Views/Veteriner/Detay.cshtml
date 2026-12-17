@@ -1,0 +1,61 @@
+@model Veteriner
+@{
+    ViewData["Title"] = Model.Kullanici.AdSoyad;
+}
+
+<div class="container py-5">
+    <div class="form-card wide">
+        <p class="eyebrow">@Model.Unvan</p>
+        <h1>@Model.Kullanici.AdSoyad</h1>
+        @if (!Model.Aktif)
+        {
+            <span class="badge text-bg-secondary">Pasif</span>
+        }
+        <p class="lead">@Model.Biyografi</p>
+        <dl class="profile-list">
+            <div>
+                <dt>Uzmanlık</dt>
+                <dd>@Model.UzmanlikAlanlari</dd>
+            </div>
+            <div>
+                <dt>Telefon</dt>
+                <dd>@(string.IsNullOrWhiteSpace(Model.Kullanici.PhoneNumber) ? "—" : Model.Kullanici.PhoneNumber)</dd>
+            </div>
+        </dl>
+        <h2>Verdiği hizmetler</h2>
+        <ul class="plain-list">
+            @foreach (var bag in Model.Hizmetler.OrderBy(h => h.Hizmet.Ad))
+            {
+                <li>
+                    <a asp-controller="Hizmet" asp-action="Detay" asp-route-id="@bag.HizmetId">@bag.Hizmet.Ad</a>
+                    <span>@bag.Hizmet.SureDakika dk · @Para.Yazi(bag.Hizmet.Ucret)</span>
+                </li>
+            }
+        </ul>
+        <h2>Müsaitlik</h2>
+        <ul class="hour-list dark">
+            @foreach (var gun in GunAdlari.Sirali)
+            {
+                var saat = Model.Musaitlikler.FirstOrDefault(m => m.Gun == gun);
+                <li>
+                    <span>@GunAdlari.Yazi(gun)</span>
+                    @if (saat is null)
+                    {
+                        <strong>Kapalı</strong>
+                    }
+                    else
+                    {
+                        <strong>@saat.Baslangic.ToString("HH:mm")–@saat.Bitis.ToString("HH:mm")</strong>
+                    }
+                </li>
+            }
+        </ul>
+        <div class="card-actions mt-4">
+            <a asp-action="Index">Tüm hekimler</a>
+            @if (User.IsInRole(Rol.Admin))
+            {
+                <a asp-action="Duzenle" asp-route-id="@Model.Id">Düzenle</a>
+            }
+        </div>
+    </div>
+</div>

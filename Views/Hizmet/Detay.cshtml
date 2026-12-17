@@ -1,0 +1,55 @@
+@model Hizmet
+@{
+    ViewData["Title"] = Model.Ad;
+    var hekimler = Model.Veterinerler
+        .Select(v => v.Veteriner)
+        .Where(v => v.Aktif || User.IsInRole(Rol.Admin))
+        .OrderBy(v => v.Kullanici.AdSoyad)
+        .ToList();
+}
+
+<div class="container py-5">
+    <div class="form-card wide">
+        <p class="eyebrow">Hizmet</p>
+        <h1>@Model.Ad</h1>
+        @if (!Model.Aktif)
+        {
+            <span class="badge text-bg-secondary">Pasif</span>
+        }
+        <p class="lead">@Model.Aciklama</p>
+        <dl class="profile-list">
+            <div>
+                <dt>Süre</dt>
+                <dd>@Model.SureDakika dakika</dd>
+            </div>
+            <div>
+                <dt>Ücret</dt>
+                <dd>@Para.Yazi(Model.Ucret)</dd>
+            </div>
+        </dl>
+        <h2>Bu hizmeti veren hekimler</h2>
+        @if (hekimler.Count == 0)
+        {
+            <p>Bu hizmet için aktif hekim yok.</p>
+        }
+        else
+        {
+            <ul class="plain-list">
+                @foreach (var hekim in hekimler)
+                {
+                    <li>
+                        <a asp-controller="Veteriner" asp-action="Detay" asp-route-id="@hekim.Id">@hekim.Kullanici.AdSoyad</a>
+                        <span>@hekim.Unvan</span>
+                    </li>
+                }
+            </ul>
+        }
+        <div class="card-actions mt-4">
+            <a asp-action="Index">Tüm hizmetler</a>
+            @if (User.IsInRole(Rol.Admin))
+            {
+                <a asp-action="Duzenle" asp-route-id="@Model.Id">Düzenle</a>
+            }
+        </div>
+    </div>
+</div>

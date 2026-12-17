@@ -1,0 +1,32 @@
+@model ProfilViewModel
+@{
+    ViewData["Title"] = "Hesabım";
+    string RolAdi(string rol) => rol switch
+    {
+        Rol.Admin => "Yönetici",
+        Rol.Veteriner => "Veteriner hekim",
+        Rol.Uye => "Hayvan sahibi",
+        _ => rol
+    };
+}
+
+<div class="container py-5">
+    <div class="form-card">
+        <p class="eyebrow">Hesap</p>
+        <h1>@Model.AdSoyad</h1>
+        <dl class="profile-list">
+            <div>
+                <dt>E-posta</dt>
+                <dd>@Model.Eposta</dd>
+            </div>
+            <div>
+                <dt>Telefon</dt>
+                <dd>@(string.IsNullOrWhiteSpace(Model.Telefon) ? "—" : Model.Telefon)</dd>
+            </div>
+            <div>
+                <dt>Rol</dt>
+                <dd>@string.Join(", ", Model.Roller.Select(RolAdi))</dd>
+            </div>
+        </dl>
+    </div>
+</div>

@@ -1,0 +1,54 @@
+@model IReadOnlyList<Veteriner>
+@{
+    ViewData["Title"] = "Hekimler";
+    string Harf(string ad)
+    {
+        var parcalar = ad.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return string.Concat(parcalar.Take(2).Select(p => char.ToUpper(p[0])));
+    }
+}
+
+<div class="container section">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Kadro</p>
+            <h1>Veteriner hekimler</h1>
+        </div>
+        @if (User.IsInRole(Rol.Admin))
+        {
+            <a class="btn btn-primary" asp-action="Olustur">Yeni hekim</a>
+        }
+    </div>
+    @if (Model.Count == 0)
+    {
+        <p>Henüz hekim tanımlanmamış.</p>
+    }
+    else
+    {
+        <div class="card-grid">
+            @foreach (var hekim in Model)
+            {
+                <article class="info-card vet-card">
+                    <div class="avatar">@Harf(hekim.Kullanici.AdSoyad)</div>
+                    <div class="meta">
+                        <span>@hekim.Unvan</span>
+                        @if (!hekim.Aktif)
+                        {
+                            <span class="badge text-bg-secondary">Pasif</span>
+                        }
+                    </div>
+                    <h2>@hekim.Kullanici.AdSoyad</h2>
+                    <p>@hekim.UzmanlikAlanlari</p>
+                    <div class="card-actions">
+                        <a asp-action="Detay" asp-route-id="@hekim.Id">İncele</a>
+                        @if (User.IsInRole(Rol.Admin))
+                        {
+                            <a asp-action="Duzenle" asp-route-id="@hekim.Id">Düzenle</a>
+                            <a asp-action="Sil" asp-route-id="@hekim.Id">Sil</a>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</div>
