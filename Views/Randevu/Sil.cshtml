@@ -1,0 +1,16 @@
+@model Randevu
+@{
+    ViewData["Title"] = "Randevuyu sil";
+}
+
+<div class="container py-5">
+    <div class="form-card">
+        <h1>Randevu silinsin mi?</h1>
+        <p>@Model.EvcilHayvan.Ad, @Model.Baslangic.ToString("dd.MM.yyyy HH:mm"), @Model.Hizmet.Ad.</p>
+        <form asp-action="Sil" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button type="submit" class="btn btn-danger">Sil</button>
+            <a class="btn btn-link" asp-action="Detay" asp-route-id="@Model.Id">Vazgeç</a>
+        </form>
+    </div>
+</div>

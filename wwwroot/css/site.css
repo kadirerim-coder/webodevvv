@@ -376,6 +376,45 @@ legend {
   padding: 0.15rem 0;
 }
 
+.pet-photo {
+  width: 8rem;
+  height: 8rem;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.profile-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 1.2rem;
+}
+
+.durum {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  background: #efe7da;
+  font-size: 0.85rem;
+}
+
+.durum.bekliyor { background: #f3e2c8; }
+.durum.onaylandi { background: #d9eadf; }
+.durum.tamamlandi { background: #d7e4f3; }
+.durum.reddedildi, .durum.iptal { background: #f3d6d0; }
+
+.slot-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.rapor-tablo {
+  background: var(--card);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
 .alert {
   border: 0;
   border-radius: 14px;

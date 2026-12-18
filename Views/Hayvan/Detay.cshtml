@@ -1,0 +1,82 @@
+@model EvcilHayvan
+@{
+    ViewData["Title"] = Model.Ad;
+    var yazabilir = ViewData["Yazabilir"] as bool? == true;
+}
+
+<div class="container section">
+    <p class="eyebrow">@Model.Tur · @Model.Irk</p>
+    <div class="section-head">
+        <h1>@Model.Ad</h1>
+        @if (yazabilir)
+        {
+            <div class="card-actions">
+                <a class="btn btn-outline-dark" asp-action="Duzenle" asp-route-id="@Model.Id">Düzenle</a>
+                <a class="btn btn-outline-danger" asp-action="Sil" asp-route-id="@Model.Id">Sil</a>
+            </div>
+        }
+    </div>
+    <div class="profile-card">
+        @if (!string.IsNullOrEmpty(Model.FotografYolu))
+        {
+            <img class="pet-photo" src="@Model.FotografYolu" alt="" />
+        }
+        <dl class="profile-list">
+            <div><dt>Sahip</dt><dd>@Model.Sahip.AdSoyad</dd></div>
+            <div><dt>Doğum</dt><dd>@Model.DogumTarihi.ToString("dd.MM.yyyy")</dd></div>
+            <div><dt>Kilo</dt><dd>@Model.Kilo.ToString("0.0") kg</dd></div>
+        </dl>
+    </div>
+
+    <div class="section-head mt-4">
+        <h2>Aşı kayıtları</h2>
+        <a class="btn btn-primary" asp-action="AsiOlustur" asp-route-id="@Model.Id">Aşı ekle</a>
+    </div>
+    @if (Model.AsiKayitlari.Count == 0)
+    {
+        <p>Henüz aşı kaydı yok.</p>
+    }
+    else
+    {
+        <ul class="plain-list">
+            @foreach (var asi in Model.AsiKayitlari.OrderByDescending(a => a.UygulamaTarihi))
+            {
+                <li>
+                    <div>
+                        <strong>@asi.AsiAdi</strong>
+                        <span class="d-block">@asi.UygulamaTarihi.ToString("dd.MM.yyyy") · sonraki doz @asi.SonrakiDozTarihi.ToString("dd.MM.yyyy")</span>
+                        @if (!string.IsNullOrWhiteSpace(asi.NotMetni))
+                        {
+                            <span class="d-block">@asi.NotMetni</span>
+                        }
+                    </div>
+                    <div class="card-actions">
+                        <a asp-action="AsiDuzenle" asp-route-id="@asi.Id">Düzenle</a>
+                        <a asp-action="AsiSil" asp-route-id="@asi.Id">Sil</a>
+                    </div>
+                </li>
+            }
+        </ul>
+    }
+
+    <h2 class="mt-4">Randevular</h2>
+    @if (Model.Randevular.Count == 0)
+    {
+        <p>Bu hayvan için randevu yok.</p>
+    }
+    else
+    {
+        <ul class="plain-list">
+            @foreach (var randevu in Model.Randevular.OrderByDescending(r => r.Baslangic))
+            {
+                <li>
+                    <div>
+                        <strong>@randevu.Hizmet.Ad</strong>
+                        <span class="d-block">@randevu.Baslangic.ToString("dd.MM.yyyy HH:mm") · @randevu.Veteriner.Kullanici.AdSoyad</span>
+                    </div>
+                    <a asp-controller="Randevu" asp-action="Detay" asp-route-id="@randevu.Id">@RandevuDurumYazi.Yaz(randevu.Durum)</a>
+                </li>
+            }
+        </ul>
+    }
+</div>

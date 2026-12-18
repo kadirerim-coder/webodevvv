@@ -1,0 +1,40 @@
+@model IReadOnlyList<EvcilHayvan>
+@{
+    ViewData["Title"] = "Hayvanlar";
+}
+
+<div class="container section">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Kayıtlar</p>
+            <h1>Hayvanlar</h1>
+        </div>
+        @if (User.IsInRole(Rol.Uye))
+        {
+            <a class="btn btn-primary" asp-action="Olustur">Yeni hayvan</a>
+        }
+    </div>
+    @if (Model.Count == 0)
+    {
+        <div class="form-card">
+            <p>Henüz görüntüleyebileceğiniz bir hayvan kaydı yok.</p>
+        </div>
+    }
+    else
+    {
+        <div class="card-grid">
+            @foreach (var hayvan in Model)
+            {
+                <a class="info-card" asp-action="Detay" asp-route-id="@hayvan.Id">
+                    <p class="eyebrow">@hayvan.Tur</p>
+                    <h2>@hayvan.Ad</h2>
+                    <p>@hayvan.Irk · @hayvan.Kilo.ToString("0.0") kg</p>
+                    @if (User.IsInRole(Rol.Admin) || User.IsInRole(Rol.Veteriner))
+                    {
+                        <p>@hayvan.Sahip.AdSoyad</p>
+                    }
+                </a>
+            }
+        </div>
+    }
+</div>

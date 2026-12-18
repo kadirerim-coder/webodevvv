@@ -1,0 +1,27 @@
+@model AsiFormViewModel
+
+<partial name="_ModelHatalari" />
+<input type="hidden" asp-for="Id" />
+<input type="hidden" asp-for="EvcilHayvanId" />
+<div class="mb-3">
+    <label asp-for="AsiAdi" class="form-label"></label>
+    <input asp-for="AsiAdi" class="form-control" />
+    <span asp-validation-for="AsiAdi" class="text-danger"></span>
+</div>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="UygulamaTarihi" class="form-label"></label>
+        <input asp-for="UygulamaTarihi" class="form-control" type="date" />
+        <span asp-validation-for="UygulamaTarihi" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="SonrakiDozTarihi" class="form-label"></label>
+        <input asp-for="SonrakiDozTarihi" class="form-control" type="date" />
+        <span asp-validation-for="SonrakiDozTarihi" class="text-danger"></span>
+    </div>
+</div>
+<div class="mb-4">
+    <label asp-for="NotMetni" class="form-label"></label>
+    <textarea asp-for="NotMetni" class="form-control" rows="3"></textarea>
+    <span asp-validation-for="NotMetni" class="text-danger"></span>
+</div>

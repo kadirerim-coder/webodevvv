@@ -6,7 +6,9 @@ public class IslemSonucu
 
     public string? Mesaj { get; init; }
 
-    public static IslemSonucu Tamam(string mesaj) => new() { Basarili = true, Mesaj = mesaj };
+    public int? KayitId { get; init; }
+
+    public static IslemSonucu Tamam(string mesaj, int? kayitId = null) => new() { Basarili = true, Mesaj = mesaj, KayitId = kayitId };
 
     public static IslemSonucu Hata(string mesaj) => new() { Basarili = false, Mesaj = mesaj };
 }

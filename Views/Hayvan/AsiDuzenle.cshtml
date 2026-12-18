@@ -1,0 +1,20 @@
+@model AsiFormViewModel
+@{
+    ViewData["Title"] = "Aşıyı düzenle";
+}
+
+<div class="container py-5">
+    <div class="form-card">
+        <p class="eyebrow">@Model.HayvanAdi</p>
+        <h1>Aşı kaydı</h1>
+        <form asp-action="AsiDuzenle" method="post" novalidate>
+            <partial name="_AsiForm" model="Model" />
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a class="btn btn-link" asp-action="Detay" asp-route-id="@Model.EvcilHayvanId">Vazgeç</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

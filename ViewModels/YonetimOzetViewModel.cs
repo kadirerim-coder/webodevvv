@@ -11,4 +11,6 @@ public class YonetimOzetViewModel
     public int VeterinerSayisi { get; init; }
 
     public int AktifVeterinerSayisi { get; init; }
+
+    public int BekleyenRandevu { get; init; }
 }

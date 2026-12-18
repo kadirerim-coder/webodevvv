@@ -22,5 +22,15 @@
             <h2>@Model.AktifVeterinerSayisi aktif / @Model.VeterinerSayisi kayıt</h2>
             <p>Uzmanlık, hizmet ve müsaitlik saatleri.</p>
         </a>
+        <a class="info-card" asp-controller="Randevu" asp-action="Index">
+            <p class="eyebrow">Randevu</p>
+            <h2>@Model.BekleyenRandevu bekliyor</h2>
+            <p>Onay, ret ve muayene notları.</p>
+        </a>
+        <a class="info-card" asp-controller="Randevu" asp-action="Rapor">
+            <p class="eyebrow">Rapor</p>
+            <h2>Hizmet cirosu</h2>
+            <p>API üzerinden gelen randevu sayısı ve ciro.</p>
+        </a>
     </div>
 </div>

@@ -1,0 +1,16 @@
+@model AsiKaydi
+@{
+    ViewData["Title"] = "Aşıyı sil";
+}
+
+<div class="container py-5">
+    <div class="form-card">
+        <h1>Aşı kaydı silinsin mi?</h1>
+        <p><strong>@Model.AsiAdi</strong>, @Model.EvcilHayvan.Ad için tutuluyor.</p>
+        <form asp-action="AsiSil" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button type="submit" class="btn btn-danger">Sil</button>
+            <a class="btn btn-link" asp-action="Detay" asp-route-id="@Model.EvcilHayvanId">Vazgeç</a>
+        </form>
+    </div>
+</div>

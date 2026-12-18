@@ -38,6 +38,15 @@
                         <li class="nav-item">
                             <a class="nav-link @Aktif("Veteriner")" asp-controller="Veteriner" asp-action="Index">Hekimler</a>
                         </li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @Aktif("Hayvan")" asp-controller="Hayvan" asp-action="Index">@(User.IsInRole(Rol.Uye) ? "Hayvanlarım" : "Hayvanlar")</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @Aktif("Randevu")" asp-controller="Randevu" asp-action="Index">Randevular</a>
+                            </li>
+                        }
                         @if (User.IsInRole(Rol.Admin))
                         {
                             <li class="nav-item">

@@ -19,3 +19,16 @@ public enum RandevuDurumu
     [Display(Name = "İptal")]
     Iptal = 4
 }
+
+public static class RandevuDurumYazi
+{
+    public static string Yaz(RandevuDurumu durum) => durum switch
+    {
+        RandevuDurumu.Bekliyor => "Bekliyor",
+        RandevuDurumu.Onaylandi => "Onaylandı",
+        RandevuDurumu.Reddedildi => "Reddedildi",
+        RandevuDurumu.Tamamlandi => "Tamamlandı",
+        RandevuDurumu.Iptal => "İptal",
+        _ => durum.ToString()
+    };
+}

@@ -29,6 +29,10 @@ else
                     <div class="hero-actions">
                         <a class="btn btn-primary btn-lg" asp-controller="Hizmet" asp-action="Index">Hizmetleri gör</a>
                         <a class="btn btn-outline-dark btn-lg" asp-controller="Veteriner" asp-action="Index">Hekimler</a>
+                        @if (User.IsInRole(Rol.Uye))
+                        {
+                            <a class="btn btn-outline-dark btn-lg" asp-controller="Randevu" asp-action="Olustur">Randevu al</a>
+                        }
                     </div>
                 </div>
                 <aside class="hero-panel">

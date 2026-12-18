@@ -12,12 +12,14 @@ public class YonetimController : Controller
     private readonly IKlinikServisi _klinik;
     private readonly IHizmetServisi _hizmetler;
     private readonly IVeterinerServisi _veterinerler;
+    private readonly IRandevuServisi _randevular;
 
-    public YonetimController(IKlinikServisi klinik, IHizmetServisi hizmetler, IVeterinerServisi veterinerler)
+    public YonetimController(IKlinikServisi klinik, IHizmetServisi hizmetler, IVeterinerServisi veterinerler, IRandevuServisi randevular)
     {
         _klinik = klinik;
         _hizmetler = hizmetler;
         _veterinerler = veterinerler;
+        _randevular = randevular;
     }
 
     public async Task<IActionResult> Index()
@@ -31,7 +33,8 @@ public class YonetimController : Controller
             HizmetSayisi = hizmetler.Count,
             AktifHizmetSayisi = hizmetler.Count(h => h.Aktif),
             VeterinerSayisi = veterinerler.Count,
-            AktifVeterinerSayisi = veterinerler.Count(v => v.Aktif)
+            AktifVeterinerSayisi = veterinerler.Count(v => v.Aktif),
+            BekleyenRandevu = await _randevular.SayAsync(RandevuDurumu.Bekliyor)
         });
     }
 }

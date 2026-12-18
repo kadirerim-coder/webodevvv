@@ -1,0 +1,71 @@
+@model Randevu
+@{
+    ViewData["Title"] = "Randevu";
+    var karar = ViewData["Karar"] as bool? == true;
+    var notYaz = ViewData["Not"] as bool? == true;
+    var iptal = ViewData["Iptal"] as bool? == true;
+    var sil = ViewData["Sil"] as bool? == true;
+}
+
+<div class="container section">
+    <p class="eyebrow">@Model.Baslangic.ToString("dd.MM.yyyy HH:mm") – @Model.Bitis.ToString("HH:mm")</p>
+    <h1>@Model.EvcilHayvan.Ad</h1>
+    <span class="durum @Model.Durum.ToString().ToLowerInvariant()">@RandevuDurumYazi.Yaz(Model.Durum)</span>
+    <dl class="profile-list">
+        <div><dt>Sahip</dt><dd>@Model.EvcilHayvan.Sahip.AdSoyad</dd></div>
+        <div><dt>Hizmet</dt><dd>@Model.Hizmet.Ad</dd></div>
+        <div><dt>Süre</dt><dd>@Model.SureDakika dakika</dd></div>
+        <div><dt>Ücret</dt><dd>@Para.Yazi(Model.Ucret)</dd></div>
+        <div><dt>Hekim</dt><dd>@Model.Veteriner.Kullanici.AdSoyad</dd></div>
+        @if (!string.IsNullOrWhiteSpace(Model.KararNotu))
+        {
+            <div><dt>Karar</dt><dd>@Model.KararNotu</dd></div>
+        }
+        @if (!string.IsNullOrWhiteSpace(Model.MuayeneNotu))
+        {
+            <div><dt>Muayene</dt><dd>@Model.MuayeneNotu</dd></div>
+        }
+    </dl>
+
+    @if (karar && Model.Durum == RandevuDurumu.Bekliyor)
+    {
+        <form asp-action="Karar" method="post" class="form-card mt-4">
+            <h2>Karar</h2>
+            <input type="hidden" name="id" value="@Model.Id" />
+            <div class="mb-3">
+                <label class="form-label" for="kararNotu">Not</label>
+                <textarea class="form-control" id="kararNotu" name="kararNotu" rows="3" maxlength="400"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" name="onay" value="true">Onayla</button>
+            <button type="submit" class="btn btn-outline-danger" name="onay" value="false">Reddet</button>
+        </form>
+    }
+
+    @if (notYaz && (Model.Durum == RandevuDurumu.Onaylandi || Model.Durum == RandevuDurumu.Tamamlandi))
+    {
+        <form asp-action="Not" method="post" class="form-card mt-4">
+            <h2>Muayene notu</h2>
+            <input type="hidden" name="id" value="@Model.Id" />
+            <div class="mb-3">
+                <label class="form-label" for="muayeneNotu">Not</label>
+                <textarea class="form-control" id="muayeneNotu" name="muayeneNotu" rows="4" maxlength="1000" required>@Model.MuayeneNotu</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Kaydet ve tamamla</button>
+        </form>
+    }
+
+    <div class="card-actions mt-4">
+        @if (iptal && (Model.Durum == RandevuDurumu.Bekliyor || Model.Durum == RandevuDurumu.Onaylandi))
+        {
+            <form asp-action="Iptal" method="post" class="m-0">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <button type="submit" class="btn btn-outline-danger">İptal et</button>
+            </form>
+        }
+        @if (sil && (User.IsInRole(Rol.Admin) || Model.Durum == RandevuDurumu.Bekliyor || Model.Durum == RandevuDurumu.Reddedildi || Model.Durum == RandevuDurumu.Iptal))
+        {
+            <a class="btn btn-link" asp-action="Sil" asp-route-id="@Model.Id">Kaydı sil</a>
+        }
+        <a class="btn btn-link" asp-action="Index">Listeye dön</a>
+    </div>
+</div>

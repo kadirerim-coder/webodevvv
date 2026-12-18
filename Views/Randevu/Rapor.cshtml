@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Hizmet raporu";
+}
+
+<div class="container section">
+    <p class="eyebrow">Rapor</p>
+    <h1>Hizmetlere göre randevu ve ciro</h1>
+    <p class="lead">Bekleyen, onaylı ve tamamlanan randevular sayılır. Ciroya bekleyen kayıtlar dahil edilmez.</p>
+    <p id="raporUyari" class="text-danger"></p>
+    <div class="table-responsive">
+        <table class="table rapor-tablo">
+            <thead>
+                <tr>
+                    <th>Hizmet</th>
+                    <th>Randevu</th>
+                    <th>Ciro</th>
+                </tr>
+            </thead>
+            <tbody id="raporGovde"></tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $.getJSON("/api/rapor/hizmetler")
+            .done(function (satirlar) {
+                const govde = document.getElementById("raporGovde");
+                satirlar.forEach(function (satir) {
+                    const tr = document.createElement("tr");
+                    const ad = document.createElement("td");
+                    const sayi = document.createElement("td");
+                    const ciro = document.createElement("td");
+                    ad.textContent = satir.hizmetAdi;
+                    sayi.textContent = satir.randevuSayisi;
+                    ciro.textContent = Number(satir.ciro).toLocaleString("tr-TR", { style: "currency", currency: "TRY" });
+                    tr.append(ad, sayi, ciro);
+                    govde.appendChild(tr);
+                });
+            })
+            .fail(function (xhr) {
+                const mesaj = xhr.responseJSON && xhr.responseJSON.mesaj ? xhr.responseJSON.mesaj : "Rapor alınamadı.";
+                document.getElementById("raporUyari").textContent = mesaj;
+            });
+    </script>
+}

@@ -1,0 +1,149 @@
+@model RandevuOlusturViewModel
+@{
+    ViewData["Title"] = "Randevu al";
+}
+
+<div class="container py-5">
+    <div class="form-card wide">
+        <p class="eyebrow">Randevu</p>
+        <h1>Randevu al</h1>
+        @if (Model.Hayvanlar.Count == 0)
+        {
+            <p>Önce bir hayvan kaydı oluşturun.</p>
+            <a class="btn btn-primary" asp-controller="Hayvan" asp-action="Olustur">Yeni hayvan</a>
+        }
+        else
+        {
+            <form asp-action="Olustur" method="post" id="randevuForm" novalidate>
+                <partial name="_ModelHatalari" />
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label" for="EvcilHayvanId">Hayvan</label>
+                        <select class="form-select" id="EvcilHayvanId" name="EvcilHayvanId">
+                            <option value="">Seçin</option>
+                            @foreach (var hayvan in Model.Hayvanlar)
+                            {
+                                if (Model.EvcilHayvanId == hayvan.Id)
+                                {
+                                    <option value="@hayvan.Id" selected>@hayvan.Ad</option>
+                                }
+                                else
+                                {
+                                    <option value="@hayvan.Id">@hayvan.Ad</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label" for="HizmetId">Hizmet</label>
+                        <select class="form-select" id="HizmetId" name="HizmetId">
+                            <option value="">Seçin</option>
+                            @foreach (var hizmet in Model.Hizmetler)
+                            {
+                                if (Model.HizmetId == hizmet.Id)
+                                {
+                                    <option value="@hizmet.Id" data-sure="@hizmet.SureDakika" data-ucret="@hizmet.Ucret.ToString(System.Globalization.CultureInfo.InvariantCulture)" selected>@hizmet.Ad</option>
+                                }
+                                else
+                                {
+                                    <option value="@hizmet.Id" data-sure="@hizmet.SureDakika" data-ucret="@hizmet.Ucret.ToString(System.Globalization.CultureInfo.InvariantCulture)">@hizmet.Ad</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label" for="Tarih">Tarih</label>
+                        <input class="form-control" type="date" id="Tarih" value="@Model.Tarih" />
+                    </div>
+                </div>
+                <p id="hizmetOzet" class="lead"></p>
+                <button type="button" class="btn btn-outline-dark mb-3" id="saatleriGetir">Uygun saatleri getir</button>
+                <div id="saatler" class="slot-list mb-3"></div>
+                <p id="saatUyari" class="text-danger"></p>
+                <input type="hidden" id="VeterinerId" name="VeterinerId" value="@Model.VeterinerId" />
+                <input type="hidden" id="Baslangic" name="Baslangic" value="@Model.Baslangic" />
+                <button type="submit" class="btn btn-primary">Randevuyu oluştur</button>
+                <a class="btn btn-link" asp-action="Index">Vazgeç</a>
+            </form>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const hizmet = document.getElementById("HizmetId");
+            const ozet = document.getElementById("hizmetOzet");
+            const liste = document.getElementById("saatler");
+            const uyari = document.getElementById("saatUyari");
+            const veteriner = document.getElementById("VeterinerId");
+            const baslangic = document.getElementById("Baslangic");
+
+            function ozetYaz() {
+                const secim = hizmet.options[hizmet.selectedIndex];
+                if (!secim || !secim.dataset.sure) {
+                    ozet.textContent = "";
+                    return;
+                }
+                const ucret = Number(secim.dataset.ucret).toLocaleString("tr-TR", { style: "currency", currency: "TRY" });
+                ozet.textContent = secim.dataset.sure + " dakika · " + ucret;
+            }
+
+            function secimiTemizle() {
+                veteriner.value = "";
+                baslangic.value = "";
+            }
+
+            hizmet.addEventListener("change", function () {
+                ozetYaz();
+                secimiTemizle();
+                liste.replaceChildren();
+            });
+            document.getElementById("Tarih").addEventListener("change", function () {
+                secimiTemizle();
+                liste.replaceChildren();
+            });
+            document.getElementById("EvcilHayvanId").addEventListener("change", secimiTemizle);
+            ozetYaz();
+
+            document.getElementById("saatleriGetir").addEventListener("click", function () {
+                uyari.textContent = "";
+                liste.replaceChildren();
+                secimiTemizle();
+                const hizmetId = hizmet.value;
+                const tarih = document.getElementById("Tarih").value;
+                if (!hizmetId || !tarih) {
+                    uyari.textContent = "Hizmet ve tarih seçin.";
+                    return;
+                }
+                $.getJSON("/api/uygun-saatler", { hizmetId: hizmetId, tarih: tarih })
+                    .done(function (cevap) {
+                        const saatler = cevap.saatler || [];
+                        if (saatler.length === 0) {
+                            uyari.textContent = "Bu gün için uygun saat yok.";
+                            return;
+                        }
+                        saatler.forEach(function (saat) {
+                            const dugme = document.createElement("button");
+                            dugme.type = "button";
+                            dugme.className = "btn btn-outline-dark";
+                            const kisa = saat.baslangic.length >= 16 ? saat.baslangic.substring(11) : saat.baslangic;
+                            dugme.textContent = saat.veterinerAdi + " " + kisa + "–" + saat.bitis;
+                            dugme.addEventListener("click", function () {
+                                liste.querySelectorAll("button").forEach(function (oge) { oge.classList.remove("btn-primary"); oge.classList.add("btn-outline-dark"); });
+                                dugme.classList.remove("btn-outline-dark");
+                                dugme.classList.add("btn-primary");
+                                veteriner.value = saat.veterinerId;
+                                baslangic.value = saat.baslangic;
+                            });
+                            liste.appendChild(dugme);
+                        });
+                    })
+                    .fail(function (xhr) {
+                        const mesaj = xhr.responseJSON && xhr.responseJSON.mesaj ? xhr.responseJSON.mesaj : "Saatler alınamadı.";
+                        uyari.textContent = mesaj;
+                    });
+            });
+        })();
+    </script>
+}
